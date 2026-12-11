@@ -1,0 +1,1795 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Environmental Science Module Quiz</title>
+<style>
+  :root {
+    --paper: #f5f6f4;
+    --white: #fff;
+    --ink: #172521;
+    --muted: #4b5a53;
+    --line: #d8e0db;
+    --accent: #225747;
+    --accent-dark: #173e33;
+    --accent-soft: #e9f3ee;
+    --red: #8a3337;
+    --red-soft: #fbefef;
+    --focus: #4c4ea0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; line-height: 1.55; }
+  button, select, input { font: inherit; }
+  button, select { color: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  [hidden] { display: none !important; }
+  .wrap { width: min(100% - 64px, 1120px); margin-inline: auto; }
+  .masthead {
+    border-block-start: 5px solid var(--accent-dark);
+    border-block-end: 1px solid var(--line);
+    background: #fbfcfa;
+  }
+  .masthead .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px 32px;
+    padding-block: 36px 29px;
+  }
+  .eyebrow, .small-label {
+    margin: 0;
+    color: var(--accent-dark);
+    font-size: .77rem;
+    font-weight: 750;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+  h1 {
+    margin: 5px 0 0;
+    font-size: clamp(2.25rem, 5vw, 3.7rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -.04em;
+  }
+  .bank-size { margin: 0 0 3px; font-size: .92rem; color: var(--muted); }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 264px) minmax(0, 1fr);
+    gap: clamp(25px, 4vw, 58px);
+    align-items: start;
+    padding-block: 32px 56px;
+  }
+  .sidebar h2 { font: 700 1rem/1.4 system-ui, sans-serif; margin: 0 0 9px; }
+  .topics { display: grid; gap: 2px; }
+  .topic-button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    text-align: left;
+    padding: 9px 10px;
+    min-height: 44px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: .89rem;
+    line-height: 1.3;
+  }
+  .topic-button:not([aria-current]):hover { background: #edf0ec; }
+  .topic-button[aria-current] {
+    background: var(--accent-soft);
+    border-color: #c6d9ce;
+    color: var(--accent-dark);
+    font-weight: 720;
+  }
+  .topic-count {
+    color: var(--muted);
+    font-size: .79rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .mobile-topic { display: none; }
+  .settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 24px;
+    min-width: 0;
+    margin: 0 0 14px;
+    padding: 0;
+    border: 0;
+  }
+  .settings legend { padding: 0; margin-bottom: 2px; }
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    font-size: .88rem;
+    cursor: pointer;
+  }
+  .toggle input {
+    width: 1.05rem;
+    height: 1.05rem;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .progress-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px 18px;
+    font-size: .89rem;
+    margin-bottom: 7px;
+  }
+  .progress-row p { margin: 0; }
+  #score { font-weight: 750; font-variant-numeric: tabular-nums; }
+  #answered { color: var(--muted); font-variant-numeric: tabular-nums; }
+  progress {
+    display: block;
+    width: 100%;
+    height: 7px;
+    margin: 0 0 20px;
+    border: 0;
+    border-radius: 99px;
+    overflow: hidden;
+    background: #dde5de;
+    color: var(--accent);
+  }
+  progress::-webkit-progress-bar { background: #dde5de; }
+  progress::-webkit-progress-value { background: var(--accent); }
+  progress::-moz-progress-bar { background: var(--accent); }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: clamp(18px, 4vw, 34px);
+    background: var(--white);
+    box-shadow: 0 3px 12px #142d2010;
+  }
+  .context {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 3px 16px;
+    margin-bottom: 12px;
+  }
+  #position { margin: 0; color: var(--muted); font-size: .86rem; }
+  #question {
+    margin: 0 0 19px;
+    font-size: clamp(1.47rem, 2.65vw, 2rem);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -.018em;
+    overflow-wrap: anywhere;
+  }
+  #question:focus { outline: none; }
+  .choices { display: grid; gap: 9px; }
+  .choice {
+    display: grid;
+    grid-template-columns: 1.85rem minmax(0, 1fr);
+    gap: 0 12px;
+    align-items: center;
+    min-height: 50px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: #fcfdfa;
+    text-align: left;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .choice:hover:not([aria-disabled]) { background: #f1f7f3; border-color: #8eab9b; }
+  .choice[aria-disabled] { cursor: default; }
+  .choice.correct { border-color: #7ba993; background: var(--accent-soft); color: var(--accent-dark); }
+  .choice.incorrect { border-color: #cd9e9f; background: var(--red-soft); color: var(--red); }
+  .letter {
+    display: grid;
+    place-items: center;
+    align-self: start;
+    height: 1.85rem;
+    border-radius: 4px;
+    background: #e9eeea;
+    color: #34483d;
+    font-size: .8rem;
+    font-weight: 750;
+  }
+  .choice.correct .letter { background: #cce2d5; }
+  .choice.incorrect .letter { background: #f4d9db; color: var(--red); }
+  .mark {
+    grid-column: 2;
+    font-size: .78rem;
+    font-weight: 750;
+    margin-top: 3px;
+  }
+  .feedback {
+    margin-top: 15px;
+    padding: 11px 14px;
+    border-inline-start: 3px solid var(--accent);
+    background: #f1f6f2;
+    border-radius: 0 5px 5px 0;
+    color: var(--ink);
+    font-size: .92rem;
+  }
+  .feedback.incorrect { background: #faf1f1; border-inline-start-color: var(--red); }
+  .feedback strong { display: block; margin-bottom: 2px; }
+  .feedback p { margin: 0; }
+  .navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .btn, select {
+    min-height: 44px;
+    border: 1px solid #bdcbc2;
+    border-radius: 6px;
+    background: var(--white);
+    padding: 7px 11px;
+    font-size: .88rem;
+  }
+  .btn { font-weight: 690; }
+  .btn:hover:not(:disabled) { background: #eaf2ec; }
+  .btn:disabled { opacity: .56; }
+  .next { background: var(--accent-dark); color: #fff; border-color: var(--accent-dark); }
+  .next:hover:not(:disabled) { background: var(--accent); }
+  .reset { margin-inline-start: auto; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 750px) {
+    .wrap { width: min(100% - 36px, 630px); }
+    .masthead .wrap { padding-block: 25px 20px; gap: 9px; }
+    .layout { display: block; padding-block: 21px 38px; }
+    .sidebar { display: none; }
+    .mobile-topic { display: grid; gap: 5px; margin-bottom: 14px; }
+    .mobile-topic select { width: 100%; }
+    .settings { margin-bottom: 10px; }
+  }
+  @media (max-width: 420px) {
+    .wrap { width: calc(100% - 24px); }
+    .bank-size { font-size: .85rem; }
+    .navigation { display: grid; grid-template-columns: 1fr 1fr; }
+    .navigation select, .navigation .reset { width: 100%; }
+    .reset { margin: 0; }
+    .choice { padding-inline: 9px; }
+  }
+
+  /* Phone layout: readable text, comfortable targets and no clipped controls. */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .layout > *, .context > *, .navigation > * { min-width: 0; }
+  select { max-width: 100%; }
+  button, select, .toggle { touch-action: manipulation; }
+  @media (pointer: coarse) {
+    .toggle { min-height: 44px; }
+    .choice { min-height: 56px; }
+  }
+  @media (max-width: 750px) {
+    .masthead .wrap { align-items: start; }
+    .masthead h1 { font-size: clamp(2rem, 8vw, 2.75rem); }
+    .mobile-topic select, .navigation select, .btn { font-size: 1rem; }
+    .mobile-topic select { min-width: 0; }
+    .settings { column-gap: 20px; }
+    .toggle { min-height: 44px; font-size: 1rem; }
+    .card { padding: clamp(16px, 4vw, 24px); }
+    .choice { min-height: 56px; font-size: 1rem; padding-block: 12px; }
+    .choice > span { min-width: 0; }
+    .feedback { font-size: 1rem; }
+    .navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .navigation .btn, .navigation select { width: 100%; min-height: 48px; }
+    .reset { margin-inline-start: 0; }
+    .context .small-label { overflow-wrap: anywhere; }
+  }
+  @media (max-width: 360px) {
+    .wrap { width: calc(100% - 24px); }
+    .settings { display: grid; gap: 0; }
+    .context { gap: 6px; }
+    #question { font-size: 1.4rem; }
+    .choice { grid-template-columns: 1.65rem minmax(0, 1fr); gap: 0 9px; }
+    .letter { height: 1.65rem; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Environmental Science</p>
+      <h1>Module quiz</h1>
+    </div>
+    <p class="bank-size" id="bank-size"></p>
+  </div>
+</header>
+<main class="wrap layout">
+  <aside class="sidebar">
+    <h2 id="topics-label">Topics</h2>
+    <nav class="topics" aria-labelledby="topics-label" id="topic-links"></nav>
+  </aside>
+  <section aria-label="Quiz">
+    <label class="mobile-topic" for="topic-select">
+      <span class="small-label">Topic</span>
+      <select id="topic-select"></select>
+    </label>
+    <fieldset class="settings">
+      <legend class="small-label">Order</legend>
+      <label class="toggle"><input type="checkbox" id="shuffle-questions" autocomplete="off">Shuffle questions</label>
+      <label class="toggle"><input type="checkbox" id="shuffle-choices" autocomplete="off">Shuffle choices</label>
+    </fieldset>
+    <div class="progress-row">
+      <p id="score">Score: 0 / 0</p>
+      <p id="answered"></p>
+    </div>
+    <progress id="progress" value="0" max="1" aria-label="Questions answered"></progress>
+    <article class="card" aria-labelledby="question">
+      <header class="context">
+        <p class="small-label" id="question-topic"></p>
+        <p id="position"></p>
+      </header>
+      <h2 id="question" tabindex="-1"></h2>
+      <div class="choices" id="choices" role="group" aria-labelledby="question"></div>
+      <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+    </article>
+    <div class="navigation" aria-label="Question navigation">
+      <button class="btn" id="previous" type="button">Previous</button>
+      <button class="btn next" id="next" type="button">Next</button>
+      <label class="sr-only" for="question-select">Jump to question</label>
+      <select id="question-select"></select>
+      <button class="btn reset" id="reset" type="button">Reset Quiz</button>
+    </div>
+    <div class="sr-only" role="status" id="status"></div>
+    <noscript>Enable JavaScript in your browser to take the quiz.</noscript>
+  </section>
+</main>
+<script type="application/json" id="question-bank">
+[
+  {
+    "title": "Environmental Science",
+    "items": [
+      [
+        "A construction site sends muddy runoff into a creek, covering fish eggs with silt. Which chain best describes what's happening?",
+        "Human-built activity affects water, then living things.",
+        "Changes in water affect air, then rock.",
+        "Living things change the built environment, then soil.",
+        "Rock formation changes living things, then transport.",
+        "The construction belongs to the anthroposphere, the creek to the hydrosphere, and the fish to the biosphere."
+      ],
+      [
+        "Which observation is an abiotic factor that could explain fewer insects in a pond?",
+        "The water became warmer.",
+        "Predatory fish became more common.",
+        "Fewer aquatic plants provided shelter.",
+        "A new insect species appeared.",
+        "Temperature is a nonliving condition that can affect which organisms survive."
+      ],
+      [
+        "Which pair shows the lithosphere affecting the hydrosphere?",
+        "Loose soil washes from a slope into a creek.",
+        "Moist air releases rain over a lake.",
+        "Fish feed on insects at the water surface.",
+        "Water evaporates from a reservoir into the air.",
+        "Soil and rock are part of the lithosphere. The creek is part of the hydrosphere."
+      ],
+      [
+        "A town wants to know how a new road will affect forest wildlife. Which field would study changes in where animals feed and breed?",
+        "Ecology",
+        "Meteorology",
+        "Environmental engineering",
+        "Economics",
+        "Ecology studies how organisms interact with each other and their surroundings."
+      ],
+      [
+        "Which team would best locate pollution sources and measure what's in the water?",
+        "Geographers to map the sites and chemists to test samples.",
+        "Economists to map the sites and meteorologists to identify dissolved pollutants.",
+        "Engineers to interview households and ecologists to measure treatment costs.",
+        "Sociologists to test the samples and geologists to measure changes in spending.",
+        "Mapping shows where contamination occurs. Chemical testing identifies what the water contains."
+      ],
+      [
+        "A town knows what's contaminating its water. Which discipline would design a system to remove it?",
+        "Environmental engineering",
+        "Environmental ethics",
+        "Meteorology",
+        "Oceanography",
+        "Environmental engineers apply scientific findings to build systems such as water treatment plants."
+      ],
+      [
+        "A city wants to know why households rarely sort their waste, even when bins are nearby. What should it study?",
+        "Household routines and barriers to taking part.",
+        "The chemical makeup of the bins.",
+        "The movement of air around disposal sites.",
+        "The age of the rock beneath the collection area.",
+        "Studying people's routines and decisions can explain why a program goes unused."
+      ],
+      [
+        "Which decision best uses evidence to protect a threatened species?",
+        "Map breeding sites and habitat loss before selecting a protected area.",
+        "Protect the available lots closest to city hall.",
+        "Choose the cheapest parcels and survey their wildlife after purchase.",
+        "Count visitors at each public park and protect the busiest one.",
+        "Breeding sites and habitat trends show where protection can help the species survive."
+      ],
+      [
+        "A farm can save water by changing how it irrigates. Which result would best support calling the change sustainable?",
+        "It maintains crop output while lowering long-term water use.",
+        "It increases crop output this year by pumping more groundwater.",
+        "It saves money by delivering more water at the cheapest time of day.",
+        "It keeps water use steady while expanding the area that needs irrigation.",
+        "Sustainable resource management meets present needs while keeping resources available over time."
+      ],
+      [
+        "Two towns share a river. Testing shows that some pollution entering one town started upstream in the other. What is the best response?",
+        "Share monitoring data and coordinate controls across both towns.",
+        "Treat water in the downstream town and limit the study to its boundary.",
+        "Collect separate reports without comparing sampling sites.",
+        "Focus the cleanup on whichever town receives more complaints.",
+        "The river carries pollution across town boundaries, so both towns need to address its sources."
+      ]
+    ]
+  },
+  {
+    "title": "Humans and the Environment Through Time",
+    "items": [
+      [
+        "What best explains why many Paleolithic groups moved with the seasons?",
+        "They followed wild food and water as availability changed.",
+        "They rotated among permanent fields to improve crop yields.",
+        "They moved crops between irrigated villages during floods.",
+        "They followed factory jobs and trade routes between cities.",
+        "Hunting and gathering tied movement to where wild plants, animals, and water were available."
+      ],
+      [
+        "What changed when Neolithic communities began farming and raising animals?",
+        "People could settle near fields and store food surpluses.",
+        "Settlements became more dependent on following wild herds.",
+        "Food supplies became less tied to local soil and water.",
+        "People stopped clearing land as permanent villages grew.",
+        "Farming encouraged permanent settlement, food storage, and more intensive use of nearby land."
+      ],
+      [
+        "Which finding best shows both a benefit and a cost of early farming?",
+        "Stored grain increased while forest cover around villages declined.",
+        "Villages shrank while hunting grounds expanded.",
+        "Rivers flooded less as trade between villages increased.",
+        "Wild food became more common as stored grain declined.",
+        "Farms could produce a surplus, while clearing land for those farms reduced forest cover."
+      ],
+      [
+        "Why did crop yields fall in parts of ancient Mesopotamia after long-term irrigation?",
+        "Water evaporated and left salts in the soil.",
+        "Irrigation cooled the soil enough to stop seed growth.",
+        "Regular watering flushed salts into deeper soil and starved the roots.",
+        "Irrigation prevented rivers from delivering enough water to the fields.",
+        "Salt can build up when irrigation water evaporates and drainage is poor, making soil harder to farm."
+      ],
+      [
+        "What helped ancient Egyptians make use of regular Nile floods?",
+        "They timed farming around predictable floods that renewed soil fertility.",
+        "They replaced floodplain farming with fields far from the river.",
+        "They relied on drainage to keep all river sediment out of fields.",
+        "They moved crops into dry areas so floods would never reach them.",
+        "Predictable floods supplied water and deposited fertile sediment along the Nile."
+      ],
+      [
+        "What do the covered drains of the Indus Valley show about human-environment relationships?",
+        "City planning used infrastructure to manage waste and water.",
+        "Settlement patterns were mainly shaped by following wild herds.",
+        "Urban growth eliminated the need for sanitation.",
+        "Controlling air pollution was the main aim of early urban planning.",
+        "Covered drains show how settlements changed their surroundings to manage water and waste."
+      ],
+      [
+        "How could clearing forests for medieval farmland change a watershed?",
+        "Exposed soil could wash into waterways more easily.",
+        "Fewer roots would keep more soil in place during storms.",
+        "More open land would prevent nearby streams from carrying sediment.",
+        "Removing trees would halt surface runoff in cleared fields.",
+        "Roots hold soil, and vegetation slows runoff. Clearing can increase erosion."
+      ],
+      [
+        "Which example illustrates the Columbian Exchange?",
+        "Crops, livestock, and diseases crossed between the Americas and other continents.",
+        "Early farmers exchanged grain between villages along the same river.",
+        "Coal moved from rural mines into factory towns.",
+        "Coastal towns introduced irrigation to nearby inland farms.",
+        "The Columbian Exchange moved organisms across continents after contact between the Americas and overseas societies."
+      ],
+      [
+        "How did coal-powered industry and rapid urban growth reinforce environmental problems?",
+        "More coal burned while crowded cities and factories produced more waste.",
+        "Coal replaced factory production, reducing urban concentration.",
+        "Factory jobs moved most workers back to scattered farms.",
+        "Crowding reduced total demand for energy and sanitation.",
+        "Industrial growth concentrated fuel use, emissions, and waste in expanding cities."
+      ],
+      [
+        "Which example fits the module's idea of environmental injustice?",
+        "A community with little influence bears most of the pollution from a project it barely benefits from.",
+        "Two neighborhoods share a park funded by both communities.",
+        "A city monitors rainfall in every district using the same method.",
+        "Households choose different crops based on their local soils.",
+        "Environmental injustice involves an unequal share of harm, often alongside unequal access to decisions or benefits."
+      ],
+      [
+        "Why does the module describe the Anthropocene as a useful idea?",
+        "It points to human activity shaping Earth systems at a planetary scale.",
+        "It describes the first time humans started farming.",
+        "It marks an era when natural processes stopped affecting society.",
+        "It refers only to changes around the earliest cities.",
+        "The idea focuses on the global scale of human effects, such as pollution, habitat change, and greenhouse gas emissions."
+      ],
+      [
+        "What makes the Classic Maya case more than a simple story about drought?",
+        "Forest clearing and intensive farming increased vulnerability when long droughts strained water and food supplies.",
+        "Forest clearing improved reservoir storage enough to offset prolonged drought.",
+        "Drought reduced harvests, but soil conditions and water storage played no role.",
+        "The decline of cities ended Maya culture entirely.",
+        "Drought interacted with degraded land, fragile water systems, and population pressure. Maya communities and culture continued."
+      ]
+    ]
+  },
+  {
+    "title": "Terrestrial Ecosystems",
+    "items": [
+      [
+        "Two places have similar temperatures, but one receives much less rain. Why might they support different biomes?",
+        "Rainfall changes which plants can survive and what habitat they provide.",
+        "Similar temperatures produce the same dominant plants in both places.",
+        "Rainfall affects rivers only, so land vegetation would stay the same.",
+        "Biome boundaries depend on latitude regardless of local climate.",
+        "Temperature and water availability together shape dominant plants and the organisms that depend on them."
+      ],
+      [
+        "A hot landscape has scattered trees, lots of grass, and a long dry season. Which biome fits best?",
+        "Tropical savanna",
+        "Tropical rainforest",
+        "Temperate deciduous forest",
+        "Arctic tundra",
+        "Savannas have tropical temperatures, seasonal rainfall, and grass cover with scattered trees."
+      ],
+      [
+        "Why are tall trees uncommon in Arctic tundra?",
+        "Cold, a short growing season, and frozen ground limit root and tree growth.",
+        "Frequent summer rains wash out roots in warm soil.",
+        "A long warm season favors grasses that crowd out conifers.",
+        "Deep fertile soil keeps moisture away from roots.",
+        "Permafrost and short, cold growing periods favor low plants over tall trees."
+      ],
+      [
+        "Which change would you expect on climbing from a Philippine lowland dipterocarp forest to a high mossy forest?",
+        "Cooler conditions and more moss on the trees.",
+        "Warmer, drier conditions and a taller lowland canopy.",
+        "Less cloud exposure and a shift to desert vegetation.",
+        "Saltier soils and more trees adapted to tides.",
+        "Mossy forests occur at high elevations, where cooler and often cloudier conditions favor moss growth."
+      ],
+      [
+        "In a food chain of grass, grasshoppers, and birds, what happens when birds eat grasshoppers?",
+        "Some energy stored by grasshoppers moves to the birds.",
+        "Birds receive all the solar energy the grass absorbed.",
+        "Energy cycles back to grass in the same form after feeding.",
+        "Grasshoppers replace grass as the main producers.",
+        "Feeding transfers some stored energy to the next trophic level. Producers still capture the original energy."
+      ],
+      [
+        "Why can an ecosystem usually support less biomass at higher feeding levels?",
+        "Organisms use and lose much of the energy they take in before a predator eats them.",
+        "Predators produce less food because dead material is never broken down.",
+        "Nutrients stop moving once they reach herbivores.",
+        "Top predators can draw energy only from sunlight.",
+        "Metabolism releases much of an organism's energy as heat, leaving less stored energy for the next level."
+      ],
+      [
+        "What would slow if fungi and bacteria that break down dead matter disappeared?",
+        "The return of nutrients from dead matter to soil or water.",
+        "The initial capture of sunlight by plant leaves.",
+        "The transfer of energy from a living herbivore to its predator.",
+        "The release of water vapor during evaporation.",
+        "Decomposers break down dead matter, making its nutrients available again."
+      ],
+      [
+        "A forest filters water and reduces how quickly rain reaches a river. What kind of ecosystem service is this?",
+        "Regulating",
+        "Provisioning",
+        "Cultural",
+        "Supporting",
+        "The forest changes how water moves and improves its quality. These are regulating services."
+      ],
+      [
+        "Which forest benefit is a provisioning service?",
+        "Providing fruits that people can harvest.",
+        "Slowing floodwater after heavy rain.",
+        "Giving visitors a place for reflection.",
+        "Helping form soil as dead leaves break down.",
+        "Provisioning services are usable goods, such as food. Flood control, recreation, and soil formation are other types."
+      ],
+      [
+        "What do nitrogen-fixing bacteria do in the nitrogen cycle?",
+        "Convert nitrogen gas into forms that can enter the food web.",
+        "Release all available soil nitrogen as nitrogen gas.",
+        "Move carbon dioxide from the atmosphere into leaf tissue.",
+        "Carry dissolved nitrogen from soil into rivers by runoff.",
+        "Nitrogen fixation turns atmospheric nitrogen into compounds living things can use directly or after further processing."
+      ],
+      [
+        "A bee gets nectar while pollen it carries helps a plant reproduce. What is this interaction?",
+        "Mutualism",
+        "Commensalism",
+        "Parasitism",
+        "Competition",
+        "The bee gains food, and the plant gains help with pollination. Both benefit."
+      ],
+      [
+        "One plant grows on a tree for support. It gets better light, while the tree is unaffected. What is this interaction?",
+        "Commensalism",
+        "Mutualism",
+        "Herbivory",
+        "Parasitism",
+        "One organism benefits from the tree's support while the other experiences no clear effect."
+      ],
+      [
+        "A rare predator disappears, and several other species change sharply in number. What role did the predator likely play?",
+        "Keystone species",
+        "Indicator species",
+        "Flagship species",
+        "Foundation species",
+        "A keystone species has an unusually large effect on the community relative to its abundance."
+      ],
+      [
+        "A conservation group protects a wide-ranging animal's habitat, which also shelters many other species. What role does the animal play in that plan?",
+        "Umbrella species",
+        "Invasive species",
+        "Indicator species",
+        "Foundation species",
+        "Meeting the umbrella species' habitat needs protects many other organisms living in the same area."
+      ],
+      [
+        "Why is a species found naturally on just one Philippine island especially vulnerable to forest clearing there?",
+        "Loss of its local habitat can threaten its entire natural range.",
+        "It can easily move to any island with a similar temperature.",
+        "Its limited range guarantees more genetic diversity.",
+        "It will be less affected because other islands have their own species.",
+        "An endemic species with a small range has few places to survive when that habitat shrinks."
+      ],
+      [
+        "A road cuts a forest into two patches. Which action most directly addresses the barrier to animal movement?",
+        "Keep a connected habitat corridor between the patches.",
+        "Plant more trees deep inside one isolated patch.",
+        "Count animals on both sides once a year.",
+        "Fence both patches separately along the road.",
+        "A habitat corridor connects separated areas so animals can move between them."
+      ],
+      [
+        "If two plant diseases each affect different crop varieties, which planting choice is most likely to reduce the chance of losing the whole harvest?",
+        "Grow several varieties with different disease resistance.",
+        "Grow more plants of the single variety with the best recent yield.",
+        "Plant the same variety on two adjoining plots.",
+        "Use seeds from one parent plant in every row.",
+        "Genetic diversity makes it less likely that one disease will affect every plant in the same way."
+      ]
+    ]
+  },
+  {
+    "title": "Aquatic and Marine Ecosystems",
+    "items": [
+      [
+        "A stream runs through the middle of a still lake. Which terms describe the flowing stream and the still lake, respectively?",
+        "Lotic and lentic",
+        "Lentic and lotic",
+        "Benthic and lotic",
+        "Lentic and benthic",
+        "Lotic water flows, as in a river or stream. Lentic water stands, as in lakes and ponds."
+      ],
+      [
+        "Rain that falls on farms several kilometers uphill eventually enters a stream. What connects those farms to the stream?",
+        "They are in the stream's watershed.",
+        "They are in the stream's floodplain.",
+        "They are part of the stream's limnetic zone.",
+        "They are part of the stream's estuary.",
+        "A watershed is the land area that drains into a common body of water."
+      ],
+      [
+        "Where along a typical mountain-to-lowland river would you expect the coldest, fastest water?",
+        "The headwaters",
+        "The transition zone",
+        "The lowland floodplain",
+        "The river mouth",
+        "Headwaters often have steep slopes and fast, cool water. A river usually becomes wider and slower downstream."
+      ],
+      [
+        "Which part of a lake is best suited for rooted plants that need sunlight at the bottom?",
+        "The shallow littoral zone",
+        "The open-water limnetic zone",
+        "The deep profundal zone",
+        "The deepest part of the lake floor",
+        "Sunlight can reach the bottom near a shallow shore, giving rooted plants the light they need."
+      ],
+      [
+        "Where would you look for freely floating algae well away from the shore of a lake?",
+        "Near the lighted surface of the limnetic zone.",
+        "In the dark water of the profundal zone.",
+        "In the saturated soil at the edge of the wetland.",
+        "Below the deepest sediment on the lake floor.",
+        "The limnetic zone is open, sunlit water where floating producers can photosynthesize."
+      ],
+      [
+        "How is a crab living on the seafloor classified by where it lives?",
+        "Benthos",
+        "Nekton",
+        "Phytoplankton",
+        "Zooplankton",
+        "Benthos live on or in the bottom. Nekton swim actively through the water, while plankton drift."
+      ],
+      [
+        "Which finding best shows eutrophication after fertilizer enters a lake?",
+        "Algae increase and oxygen drops in deeper water as dead algae decompose.",
+        "Algae decrease and deeper oxygen drops as light penetrates farther.",
+        "Nutrient levels drop while more algae grow and deep oxygen stays steady.",
+        "The lake gets clearer and grows fewer plants as nutrients rise.",
+        "Extra nutrients fuel growth. When algae die, decomposition uses dissolved oxygen."
+      ],
+      [
+        "Which lake fits the term oligotrophic?",
+        "A low-nutrient lake with little algal growth.",
+        "A lake with moderate nutrient levels and intermediate productivity.",
+        "A nutrient-rich lake with frequent algal blooms.",
+        "A lake that has become salty from ocean water.",
+        "Oligotrophic lakes contain few growth-limiting nutrients and generally support low algal productivity."
+      ],
+      [
+        "A wetland is covered mostly in grasses and other soft-stemmed plants. Which type best fits it?",
+        "Marsh",
+        "Swamp",
+        "Open-water lake",
+        "River channel",
+        "Marshes are dominated by nonwoody plants. Swamps are dominated by trees or shrubs."
+      ],
+      [
+        "What makes an estuary different from a purely freshwater river upstream?",
+        "River water mixes with seawater and salinity can change with the tide.",
+        "The water stays at the same salinity as the open ocean all year.",
+        "Its main producers grow only where light cannot reach.",
+        "It lacks input from the surrounding land.",
+        "Estuaries are transition zones where fresh river water meets salty ocean water."
+      ],
+      [
+        "Where would a typical shallow tropical coral reef be most likely to grow?",
+        "In clear, warm water where sunlight reaches the coral.",
+        "In deep, dark water beyond the reach of sunlight.",
+        "In a muddy river reach with consistently fresh water.",
+        "In a cold, dim ocean basin below most marine life.",
+        "Typical shallow reef-building corals rely on light-dependent partners and thrive in clear, warm seawater."
+      ],
+      [
+        "Which effect would you expect if mangroves were removed from a sheltered coast?",
+        "Less nursery habitat for young fish and more exposure to waves.",
+        "More shelter for young fish as the roots disappear.",
+        "Less erosion because waves would reach the shore with nothing in their way.",
+        "More sediment trapped along the shoreline after root removal.",
+        "Mangrove roots shelter young animals, trap sediment, and help reduce wave energy."
+      ],
+      [
+        "What makes rocky intertidal habitat challenging for organisms?",
+        "They must cope with wave action and alternating exposure to air and water.",
+        "They are permanently covered by dark water and rarely face waves.",
+        "They get no sunlight because rock blocks light from above.",
+        "They must survive in freshwater even when tides are high.",
+        "The intertidal zone is covered at high tide and exposed at low tide. Waves add another physical stress."
+      ],
+      [
+        "Which observation describes the pelagic environment?",
+        "A school of fish swims through open water above the bottom.",
+        "A crab hides inside mud on the seabed.",
+        "A mussel attaches to rock exposed by low tide.",
+        "A bottom-dwelling worm feeds within sediment.",
+        "Pelagic refers to the water column. The seabed and the organisms on it are benthic."
+      ],
+      [
+        "Why can damage to seagrass beds also affect a nearby reef fish population?",
+        "Some reef fish use seagrass for food or shelter during part of their lives.",
+        "A reef fish can use seagrass only after the reef disappears.",
+        "Seagrass beds and reefs are connected only when they touch directly.",
+        "Reef fish use only one coastal habitat throughout their lives.",
+        "Reefs, seagrass, and mangroves can provide different habitats that the same animals use."
+      ],
+      [
+        "Why does protecting both Laguna de Bay and Tubbataha support different needs?",
+        "A freshwater lake serves inland communities, and a marine reef supports a different set of species and functions.",
+        "Both are ocean reefs that support exactly the same species.",
+        "Both are freshwater reservoirs used mainly for irrigation.",
+        "One site's loss can always be offset by protecting an equal area at the other.",
+        "Laguna de Bay and Tubbataha represent different aquatic habitats. Protecting one cannot replace the other."
+      ],
+      [
+        "What makes an area a wetland even if there is no open water during part of the year?",
+        "Its soil is saturated or flooded for part of the year.",
+        "It stays underwater at every tide.",
+        "It must have salty water all year.",
+        "Its surface has to be completely covered by trees.",
+        "Seasonal flooding or saturated soil is enough to create wetland conditions."
+      ],
+      [
+        "What job can intact freshwater wetlands do before runoff reaches a lake?",
+        "Slow runoff so some sediment and pollutants are held back.",
+        "Speed up runoff so more sediment is carried downstream.",
+        "Turn both freshwater and saltwater into groundwater immediately.",
+        "Stop all changes in the lake's water level during storms.",
+        "Wetland plants and soils slow water and can trap sediment, improving downstream water quality."
+      ]
+    ]
+  },
+  {
+    "title": "Atmosphere and Meteorology",
+    "items": [
+      [
+        "Why does most day-to-day weather happen in the troposphere?",
+        "Most water vapor and much of the atmosphere's air are concentrated there.",
+        "Most of the ozone layer and the driest air are concentrated there.",
+        "It is the outer layer where air blends into space.",
+        "It is the layer where most meteors burn up.",
+        "The lowest atmospheric layer holds most water vapor, so clouds and most weather form there."
+      ],
+      [
+        "Which consequence is most directly linked to loss of stratospheric ozone?",
+        "More harmful ultraviolet radiation reaches the surface.",
+        "Less sunlight is needed for water to evaporate.",
+        "Oxygen stops being the main gas used in respiration.",
+        "The ocean becomes unable to store carbon.",
+        "Stratospheric ozone absorbs some ultraviolet radiation before it reaches living things."
+      ],
+      [
+        "Why is air pressure lower high on a mountain than at sea level?",
+        "There is less air above a high point pressing down.",
+        "Mountain air contains more water vapor, which removes pressure.",
+        "Gravity stops pulling on air above mountain peaks.",
+        "Higher places have a thicker column of air above them.",
+        "Pressure comes from the weight of the air above a location. That overlying column is smaller at higher elevations."
+      ],
+      [
+        "Why did early photosynthetic organisms change Earth's atmosphere?",
+        "They released oxygen, which could accumulate over time.",
+        "They added nitrogen gas by converting oxygen into nitrogen.",
+        "They made oxygen levels fall as oceans stored only carbon.",
+        "They made the atmosphere transparent by removing all water vapor.",
+        "Early organisms such as cyanobacteria released oxygen through photosynthesis, changing the atmosphere over long periods."
+      ],
+      [
+        "Which statement describes climate?",
+        "This area tends to have a wet late-year season over many decades.",
+        "A heavy shower passed over the town this morning.",
+        "Temperatures will likely fall tonight.",
+        "Strong winds are expected by noon tomorrow.",
+        "Climate describes long-term patterns. A shower, a day's temperature, or a forecast describes weather."
+      ],
+      [
+        "What causes clouds to form when moist air rises?",
+        "The air expands and cools until water vapor condenses.",
+        "The air warms until liquid water changes into vapor.",
+        "The air shrinks and loses all of its water vapor.",
+        "The air mixes with ozone and changes water directly into rain.",
+        "Rising air usually cools. When it cools enough, water vapor condenses into tiny droplets or forms ice crystals."
+      ],
+      [
+        "Why do many places near the equator get heavy rainfall?",
+        "Warm, moist air rises where trade winds converge and cools enough for condensation.",
+        "Dry air descends rapidly where the trade winds meet.",
+        "Cool air prevents ocean water from evaporating near the equator.",
+        "Air rises because the poles are warmer and draw it upward.",
+        "Strong heating and converging winds lift moist air near the equator, helping produce clouds and rain."
+      ],
+      [
+        "Why is there often more rain on the windward side of a mountain?",
+        "Air forced uphill cools and releases some of its moisture.",
+        "Air forced downhill cools as it moves toward the mountain.",
+        "Mountains create rain by warming moist air above its starting temperature.",
+        "Leeward air reaches the summit first and drops water onto the windward slope.",
+        "A mountain lifts incoming moist air. The air cools as it rises, which can lead to condensation and rainfall."
+      ],
+      [
+        "A bright surface replaces dark pavement. What happens if the new surface has a higher albedo?",
+        "It reflects a larger share of incoming sunlight.",
+        "It absorbs a larger share of incoming sunlight.",
+        "It releases more ultraviolet light from ozone.",
+        "It blocks the circulation of warm air above it.",
+        "Albedo measures the share of incoming radiation reflected by a surface."
+      ],
+      [
+        "A thick cloud sheet brings steady rain for hours without thunder. Which cloud type fits best?",
+        "Nimbostratus",
+        "Cumulonimbus",
+        "Cirrus",
+        "Fair-weather cumulus",
+        "Nimbostratus clouds often produce steady, widespread precipitation."
+      ],
+      [
+        "A tall cloud grows rapidly and brings lightning and a short downpour. Which type fits best?",
+        "Cumulonimbus",
+        "Stratus",
+        "Cirrostratus",
+        "Nimbostratus",
+        "Cumulonimbus clouds grow tall and can produce thunderstorms, lightning, and intense rain."
+      ],
+      [
+        "Which change in the water cycle is shown when rain seeps into soil?",
+        "Infiltration",
+        "Runoff",
+        "Condensation",
+        "Evaporation",
+        "Infiltration takes water into the soil. Runoff carries it across the surface."
+      ],
+      [
+        "Which pairing correctly describes opposite movements of carbon?",
+        "Photosynthesis removes carbon dioxide from air, and combustion releases it.",
+        "Photosynthesis and combustion both remove carbon dioxide from air.",
+        "Respiration removes carbon dioxide from air, and photosynthesis releases it.",
+        "Combustion stores carbon in biomass, and respiration removes it from air.",
+        "Plants take up carbon dioxide to form sugars. Burning carbon-containing fuel sends carbon dioxide into the air."
+      ],
+      [
+        "Which Philippine weather pattern is commonly linked to Habagat?",
+        "Moist southwest winds can bring heavy rain to exposed western areas.",
+        "Northeast winds bring the same rainfall to every part of the country.",
+        "Cold, descending air shuts down cloud formation across the country.",
+        "Pacific-facing slopes are protected from moisture whenever Habagat blows.",
+        "Habagat is the southwest monsoon. Places open to its moisture can receive substantial rain."
+      ],
+      [
+        "Rainfall is fairly evenly distributed through the year in a province. Which Philippine climate type matches?",
+        "Type IV",
+        "Type I",
+        "Type II",
+        "Type III",
+        "Type IV has relatively even rainfall. The other types show more distinct changes between wetter and drier times."
+      ],
+      [
+        "Which conditions help a tropical cyclone form and strengthen?",
+        "Warm ocean water, moist air, and weak changes in wind with height.",
+        "Cold ocean water, dry air, and strong changes in wind with height.",
+        "Warm ocean water, dry air, and strong wind shear.",
+        "Dry land, sinking air, and weak surface winds.",
+        "Warm water and moist air supply energy. Weak wind shear helps the storm stay organized."
+      ],
+      [
+        "A storm enters the Philippine Area of Responsibility. What can you conclude from that alone?",
+        "PAGASA monitors it in that area, even if it may never cross land.",
+        "It has already made landfall in the Philippines.",
+        "It automatically brings rain to every province.",
+        "It has reached typhoon strength.",
+        "The Philippine Area of Responsibility is a monitoring area. Crossing its boundary does not tell you the storm's strength or track."
+      ]
+    ]
+  },
+  {
+    "title": "Human Population and the Environment",
+    "items": [
+      [
+        "Why can estimates of how many people Earth can support differ?",
+        "They depend on resource use, technology, and the living conditions being assumed.",
+        "Earth's land area changes whenever the population changes.",
+        "Carrying capacity depends on human births alone.",
+        "Estimates differ only because people move between countries.",
+        "A given population uses different amounts of resources depending on lifestyles and technology, and lasting support depends on environmental limits."
+      ],
+      [
+        "What is the difference between a biophysical limit and an ecological limit in the module?",
+        "One is about the maximum kept alive, the other about how many can be supported sustainably.",
+        "One depends on available resources, the other depends only on births.",
+        "One sets a land limit, the other sets an ocean limit.",
+        "One is a count of people alive now, the other is a count from the past.",
+        "A maximum for survival may exceed what the environment can support without lasting damage."
+      ],
+      [
+        "Which population pattern is most consistent with logistic growth?",
+        "Growth slows as the population approaches the limit set by available resources.",
+        "The population keeps growing at the same percentage rate regardless of resource limits.",
+        "The population adds exactly the same number of individuals each year.",
+        "Growth is fastest after the population exhausts available resources.",
+        "Logistic growth slows as competition for limited resources increases near carrying capacity."
+      ],
+      [
+        "A town records 320 births, 180 deaths, 90 arrivals, and 150 departures. How much does its population change?",
+        "It grows by 80.",
+        "It grows by 140.",
+        "It declines by 80.",
+        "It declines by 60.",
+        "Add births and arrivals, then subtract deaths and departures. The result is 410 minus 330, or 80."
+      ],
+      [
+        "In a town, births equal deaths. How could its population still decline?",
+        "More people move out than move in.",
+        "More people move in than move out.",
+        "More people move in, and departures stay equal to arrivals.",
+        "More children enter school while net migration is zero.",
+        "If natural change is zero, a population shrinks when departures exceed arrivals."
+      ],
+      [
+        "What does the total fertility rate describe?",
+        "The expected average number of children per woman if current age-specific birth rates continue.",
+        "The number of births per thousand people in one year.",
+        "The number of children needed to replace the entire population within a year.",
+        "The number of infants who survive to age one per thousand live births.",
+        "Total fertility rate summarizes current fertility patterns as an average number of births per woman."
+      ],
+      [
+        "Why can a country keep growing after fertility falls to replacement level?",
+        "Many young people are entering their childbearing years.",
+        "The average number of children immediately rises above replacement.",
+        "Replacement-level fertility requires that migration increase.",
+        "All age groups become the same size once fertility falls.",
+        "A large young generation can keep total births high for a time. This is demographic momentum."
+      ],
+      [
+        "What does a population chart with a wide base and a narrow top usually suggest?",
+        "A large share of children and potential for future growth.",
+        "An unusually large share of older adults.",
+        "Births and deaths are guaranteed to be equal this year.",
+        "No population change is possible without immigration.",
+        "The wide base represents many children who may become parents as they age."
+      ],
+      [
+        "Which demand is likely to rise if older adults become a larger share of a population?",
+        "Care and support services for older adults.",
+        "School places solely because the total population may change.",
+        "Newborn services at the same rate as the growth of the older population.",
+        "Childcare because older age groups raise the fertility rate.",
+        "An aging population can shift demand toward services used more often by older adults."
+      ],
+      [
+        "During one stage of the demographic transition, deaths fall but births remain high. What happens?",
+        "The gap between births and deaths widens, so population grows quickly.",
+        "The population immediately starts to shrink.",
+        "Births fall faster than deaths even though the birth rate stays high.",
+        "The population stabilizes as soon as fewer people die.",
+        "When deaths drop while births stay high, natural increase grows until births also fall."
+      ],
+      [
+        "What often explains a falling death rate early in the demographic transition?",
+        "Better sanitation, nutrition, and health care.",
+        "Fewer births causing every age group to shrink at once.",
+        "Mass migration causing each person to live longer.",
+        "A larger older population automatically reducing death rates.",
+        "Improved living conditions and health services can prevent early deaths before fertility patterns change."
+      ],
+      [
+        "What does infant mortality measure?",
+        "Deaths before age one per 1,000 live births.",
+        "Deaths before age five per 1,000 children enrolled in school.",
+        "All deaths per 1,000 people in a year.",
+        "The share of births that occur in households with many children.",
+        "Infant mortality focuses on deaths in the first year of life relative to live births."
+      ],
+      [
+        "How can education and voluntary family planning affect population growth?",
+        "They give people more control over the timing and number of births.",
+        "They keep the ratio of births to deaths fixed across every age group.",
+        "They make replacement-level fertility the same in every population.",
+        "They influence population change only by increasing emigration.",
+        "Information, schooling, and access to services can help people choose if and when to have children."
+      ],
+      [
+        "Two towns have equal populations, but one uses much more energy and material per person. Why might it have a larger environmental footprint?",
+        "Total resource demand depends on consumption per person as well as population size.",
+        "Equal population size means the towns must have identical resource demand.",
+        "Only birth rates determine environmental demand.",
+        "Resource use per person matters only when both towns use the same technology.",
+        "A town's total impact depends partly on how many people live there and how much each consumes."
+      ]
+    ]
+  },
+  {
+    "title": "Agriculture and Food Security",
+    "items": [
+      [
+        "A market has plenty of rice, but many nearby families cannot afford it. Which part of food security is most clearly missing?",
+        "Access to food",
+        "Food availability in the market",
+        "The ability to store grain after harvest",
+        "The safety of the food supply",
+        "A full market shows food is available. Households still lack access when they cannot afford it."
+      ],
+      [
+        "A child gets enough calories but the diet contains very little iron and vitamin A. What does this illustrate?",
+        "Hidden hunger",
+        "A shortage of total food energy",
+        "A lack of food distribution",
+        "Food spoilage",
+        "Hidden hunger occurs when a diet supplies calories but lacks important vitamins or minerals."
+      ],
+      [
+        "A town reports both child stunting and rising levels of overweight. What does this show?",
+        "Undernutrition and overnutrition can exist in the same community.",
+        "Excess energy intake eliminates shortages of important nutrients.",
+        "A rise in overweight means that food access is secure for everyone.",
+        "Stunting can occur only where all residents get too few calories.",
+        "The double burden of malnutrition means different forms of poor nutrition coexist."
+      ],
+      [
+        "Which farm is best described as plantation agriculture?",
+        "A large tropical estate growing one cash crop mainly for sale.",
+        "A small farm growing several crops mainly to feed the household.",
+        "A mixed garden maintained for household use and local exchange.",
+        "A field used for rotating subsistence crops without a main crop for sale.",
+        "Plantation agriculture typically grows a large amount of a single cash crop, often for export."
+      ],
+      [
+        "What best explains the yield gains of the Green Revolution described in the module?",
+        "High-yield grain varieties combined with irrigation, fertilizers, and other inputs.",
+        "Replacing grain with more diverse crops while cutting all outside inputs.",
+        "Leaving land idle every second season to restore soil fertility.",
+        "Using only changes in transport and storage to grow more grain per hectare.",
+        "Higher-yield varieties worked together with inputs and practices that increased production."
+      ],
+      [
+        "Why can planting one variety across a wide area increase the risk of crop failure?",
+        "The same pest or disease may affect many plants with similar traits.",
+        "The plants develop different defenses because they are genetically similar.",
+        "Growing one variety prevents soil from losing nutrients.",
+        "A pest is likely to stop spreading when it finds the same crop in the next field.",
+        "Uniform crops are likely to share weaknesses, so a pest or disease can spread across much of the planting."
+      ],
+      [
+        "Why can poorly drained irrigation cause salinization?",
+        "Water evaporates or is taken up, but dissolved salts remain and build up.",
+        "Irrigation water removes salt faster than it can accumulate.",
+        "Adding organic matter turns soil minerals into salt immediately.",
+        "Deep drainage causes salt to rise because the soil receives less water.",
+        "When salts are not flushed out, repeated watering and evaporation can concentrate them around roots."
+      ],
+      [
+        "A fish farm releases water with leftover feed and waste. Which impact is most directly linked to that discharge?",
+        "Higher nutrient levels in nearby water.",
+        "Lower nutrient levels downstream.",
+        "Less organic matter available to decomposers.",
+        "A permanent drop in the salinity of the ocean.",
+        "Feed and waste add nutrients and organic material to surrounding water."
+      ],
+      [
+        "Why can frequent use of the same pesticide make a pest harder to control?",
+        "Resistant individuals survive more often and pass on resistance.",
+        "The pesticide makes every exposed pest equally resistant overnight.",
+        "The pesticide kills resistant pests first, leaving the original mix unchanged.",
+        "Each new pest generation automatically becomes more vulnerable.",
+        "Survivors with inherited resistance leave more offspring, so resistance can become more common."
+      ],
+      [
+        "A farmer scouts fields and finds pest levels below the threshold for economic damage. What fits integrated pest management?",
+        "Keep monitoring and use suitable preventive controls.",
+        "Spray immediately on a fixed timetable regardless of pest levels.",
+        "Use a larger dose now so scouting will no longer be needed.",
+        "Treat the whole field first, then identify the pest later.",
+        "Integrated pest management uses monitoring and thresholds to decide when treatment is worth applying."
+      ],
+      [
+        "Why does spraying a broad-spectrum pesticide sometimes lead to a pest rebound?",
+        "It can kill the predators and parasites that were keeping the pest in check.",
+        "It boosts the long-term survival of the pest's natural enemies.",
+        "It reduces the pest's food supply below its previous level.",
+        "It lowers resistance by killing only the most resistant pests.",
+        "Broad-spectrum chemicals can affect useful organisms as well as pests, weakening natural control."
+      ],
+      [
+        "A hillside farm loses soil during heavy rain. What is the purpose of planting rows along the contour?",
+        "Rows across the slope slow runoff and reduce erosion.",
+        "Rows straight downhill carry water away faster while holding more soil.",
+        "Rows along the contour increase wind speed and dry the soil.",
+        "Rows on a slope prevent water from sinking into the ground.",
+        "Following the contour interrupts downhill flow, so less soil is washed away."
+      ],
+      [
+        "Which irrigation change sends water most directly to individual roots?",
+        "Switching to drip lines.",
+        "Flooding the entire field more often.",
+        "Using a larger gravity-fed channel.",
+        "Using overhead sprinklers that wet the whole field.",
+        "Drip lines deliver water near the root zone, limiting unnecessary wetting and some water loss."
+      ],
+      [
+        "What is the advantage of leaving crop residue on a field under conservation tillage?",
+        "Residue covers the soil and helps protect it from wind and runoff.",
+        "Exposed soil dries faster and is less likely to wash away.",
+        "Residue stops organic matter from returning to the soil.",
+        "The residue makes it necessary to plow more often to prevent erosion.",
+        "Keeping residue on the surface shields the soil and reduces disturbance."
+      ],
+      [
+        "Harvests are steady, but food spoils before reaching remote villages. Which action most directly addresses the problem?",
+        "Improve storage and transport to those villages.",
+        "Subsidize higher-yield seeds in farms that already produce a surplus.",
+        "Encourage farms to plant the same crop at the same time.",
+        "Replace local food markets with one market farther away.",
+        "The problem is getting usable food to people. Better storage and transport reduce losses and strengthen access."
+      ],
+      [
+        "Which measure most directly reduces food waste before it becomes waste to manage?",
+        "Plan purchases around what households can use before it spoils.",
+        "Compost everything that spoils after shopping.",
+        "Send spoiled food to an energy recovery facility.",
+        "Add more garbage collection for discarded food.",
+        "Buying what can be used prevents surplus food from spoiling, avoiding the resources wasted in producing it."
+      ],
+      [
+        "Why can a nutrition program for children help even when total food production is stable?",
+        "It can improve vulnerable children's access to enough nutritious food.",
+        "It automatically increases the total amount of food produced nationwide.",
+        "It solves soil erosion by reducing demand for all crops.",
+        "It makes food prices the same in every region.",
+        "Targeted programs address who can get and use nutritious food, even without an increase in harvests."
+      ]
+    ]
+  },
+  {
+    "title": "Geology and Mineral Resources",
+    "items": [
+      [
+        "Why are many volcanoes and mountain ranges linked to Earth's interior?",
+        "Internal heat helps drive plate movement, which can build mountains and feed volcanism.",
+        "Solar energy drives plate movement by heating mountain slopes.",
+        "Rivers move crustal plates when they wash sediment downhill.",
+        "Winds supply the energy that melts rock below most mountains.",
+        "Internal geological processes build many surface features. Weather and erosion reshape those features from above."
+      ],
+      [
+        "What can happen where two oceanic plates move apart?",
+        "Magma rises and cools, adding new oceanic crust.",
+        "One plate must sink beneath the other to form a trench.",
+        "The plates buckle into a continental mountain range.",
+        "The boundary stops producing new rock.",
+        "At a divergent boundary, magma can fill the gap and solidify into new crust."
+      ],
+      [
+        "What can form when a denser oceanic plate sinks beneath another oceanic plate?",
+        "An ocean trench near the subduction zone.",
+        "A spreading ridge between plates moving apart.",
+        "A continental mountain range where only continents collide.",
+        "A river valley carved by water along a fault.",
+        "Subduction bends the sinking plate downward, forming a trench at the boundary."
+      ],
+      [
+        "Why can colliding continental plates build a mountain range?",
+        "The continental crust can crumple, thicken, and rise.",
+        "Both continental plates sink into a deep ocean trench.",
+        "Magma fills a widening gap as the continents move apart.",
+        "Moving plates flatten the crust and stop further uplift.",
+        "Continental crust resists sinking. Compression thickens and lifts it at the collision zone."
+      ],
+      [
+        "A rock breaks after water in a crack freezes and expands. What process is this?",
+        "Physical weathering",
+        "Chemical weathering",
+        "Erosion",
+        "Deposition",
+        "The rock is broken apart without a chemical change. Nothing in the example carries the pieces away."
+      ],
+      [
+        "A mineral changes after reacting with mildly acidic water. What happened?",
+        "Chemical weathering",
+        "Physical weathering",
+        "Sediment deposition",
+        "Mechanical erosion",
+        "Chemical weathering changes minerals through reactions, while physical weathering mainly breaks rock into pieces."
+      ],
+      [
+        "Which event shows erosion after weathering?",
+        "A river carries loose pieces of rock downstream.",
+        "Tree roots widen a crack in bedrock.",
+        "Minerals in a boulder react with rainwater.",
+        "Sand settles at the bottom of a quiet pool.",
+        "Weathering breaks down rock. Erosion moves the pieces, and deposition is where they settle."
+      ],
+      [
+        "What directly produces seismic waves during an earthquake?",
+        "A sudden release of stored energy when rock moves along a fault.",
+        "Steady accumulation of sand above bedrock.",
+        "Gradual soil movement down a slope after rain.",
+        "Slow cooling of lava on a volcano's surface.",
+        "Stress builds in rock and can be released suddenly when a fault slips, sending out vibrations."
+      ],
+      [
+        "Which event can start a tsunami?",
+        "An undersea earthquake suddenly lifts or lowers the seafloor, displacing water.",
+        "A small inland earthquake shakes loose soil without moving seawater.",
+        "Wind blows across an ocean surface for several hours.",
+        "Tides gradually rise as they do on a normal day.",
+        "A sudden large displacement of seawater can produce long waves that travel across the ocean."
+      ],
+      [
+        "Which process turns loose sediment into a sedimentary rock such as sandstone?",
+        "Compaction and cementing of the grains.",
+        "Cooling and solidifying molten rock.",
+        "Heating solid rock until its minerals change under pressure.",
+        "Breaking rock into grains and carrying them away.",
+        "Sediment becomes rock when grains are pressed together and cemented. Transport moves grains before they become rock."
+      ],
+      [
+        "Rock changes under heat and pressure while staying solid. What type of rock can form?",
+        "Metamorphic",
+        "Igneous",
+        "Loose sediment",
+        "Molten magma",
+        "Metamorphism changes existing solid rock. Igneous rock forms when molten material cools."
+      ],
+      [
+        "A mine reaches a deep ore deposit using tunnels and shafts. Which method is it using?",
+        "Subsurface mining",
+        "Open-pit mining",
+        "Area strip mining",
+        "Contour strip mining",
+        "Subsurface mining uses underground openings. The other methods remove material from the surface to expose deposits."
+      ],
+      [
+        "What are tailings?",
+        "Waste left after valuable material is separated from ore.",
+        "The topsoil and rock removed to first expose a deposit.",
+        "The usable metal after it is made into a product.",
+        "The mineral deposit while it is still untouched underground.",
+        "Tailings are processing waste. Material removed before mining to expose a deposit is called overburden."
+      ],
+      [
+        "Why does recycling metals help manage nonrenewable mineral resources?",
+        "It puts usable metal back into production and can reduce demand for freshly mined ore.",
+        "It creates new ore deposits faster than they can be mined.",
+        "It eliminates the need for energy and water at every processing step.",
+        "It turns every discarded material into a substitute for metal.",
+        "Recycling keeps some metal in use, which can reduce extraction and its impacts."
+      ],
+      [
+        "A lower-grade ore has much less usable metal per tonne of rock. If the same amount of metal is needed, what is a likely result?",
+        "More rock must be handled, which can increase waste and resource use.",
+        "Less rock must be moved because lower-grade ore is less dense.",
+        "The amount of waste always drops as the grade declines.",
+        "The metal becomes renewable because more rock contains it.",
+        "Lower-grade ore generally requires extracting and processing more material for the same amount of usable metal."
+      ]
+    ]
+  },
+  {
+    "title": "Environmental Hazards and Human Health",
+    "items": [
+      [
+        "Which example is a biological hazard?",
+        "Disease-causing bacteria in drinking water.",
+        "Lead dissolved in drinking water.",
+        "A river overflowing its banks.",
+        "Unsafe road design near a school.",
+        "The bacteria are living agents that can cause disease. Lead is a chemical hazard."
+      ],
+      [
+        "Using the module's categories, which example is a cultural hazard?",
+        "Unsafe working conditions created by workplace practices.",
+        "Drinking too much alcohol as a personal habit.",
+        "Floodwater from a major storm.",
+        "A parasite in contaminated water.",
+        "The module classifies unsafe work conditions as cultural hazards and personal habits as lifestyle choices."
+      ],
+      [
+        "How is a pandemic different from an epidemic in one area?",
+        "It is an epidemic that spreads across countries or continents.",
+        "It causes more severe illness in every individual case.",
+        "It can spread only through direct physical contact.",
+        "It must be caused by a different type of organism.",
+        "The terms describe the spread of an outbreak. Pandemic refers to wide geographic spread."
+      ],
+      [
+        "Which example is a non-transmissible disease?",
+        "Asthma",
+        "Measles",
+        "Influenza",
+        "Tuberculosis",
+        "Asthma does not spread from person to person. The other conditions are infectious and can spread."
+      ],
+      [
+        "A substance raises the chance of changes to DNA. Which classification matches that effect?",
+        "Mutagen",
+        "Teratogen",
+        "Carcinogen",
+        "Pathogen",
+        "A mutagen causes or increases DNA changes. Carcinogens are defined by their ability to cause or promote cancer, and some agents can have both effects."
+      ],
+      [
+        "A substance affects normal development before birth. Which classification describes that effect?",
+        "Teratogen",
+        "Mutagen",
+        "Pathogen",
+        "Carcinogen",
+        "A teratogen harms an embryo or fetus during development."
+      ],
+      [
+        "Which example best illustrates a chronic effect?",
+        "Liver damage that persists after years of repeated exposure.",
+        "Brief dizziness that starts right after one exposure and passes.",
+        "Short-lived eye irritation during one brief exposure.",
+        "Temporary nausea that stops soon after exposure ends.",
+        "Chronic effects are long-lasting. They can follow repeated exposure or a single exposure with lasting consequences."
+      ],
+      [
+        "Two workers encounter the same chemical, but one takes in a much larger amount. What part of the comparison is different?",
+        "Dose",
+        "Type of hazard",
+        "Identity of the chemical",
+        "Observed response",
+        "The dose is the amount taken in. The response is the effect that follows."
+      ],
+      [
+        "A study links a workplace exposure to illness. Why compare exposed workers with a similar unexposed group?",
+        "It helps separate the effect of exposure from other differences.",
+        "It makes individual exposures the same without measuring them.",
+        "It proves the chemical caused every case in the exposed group.",
+        "It prevents previously unrecorded cases from affecting the results.",
+        "A similar comparison group improves interpretation, though differences and other factors can still remain."
+      ],
+      [
+        "A team ranks several hazards by how likely and severe their harms are. What is the team doing?",
+        "Risk assessment",
+        "Risk management",
+        "Risk communication",
+        "Pollution cleanup",
+        "Risk assessment evaluates risks, including comparisons. Choosing how to reduce them is risk management."
+      ],
+      [
+        "After evaluating a harmful discharge, a town chooses a treatment system. What step is this?",
+        "Risk management",
+        "Risk identification",
+        "Risk communication",
+        "Risk ranking",
+        "Risk management is choosing what to do to reduce a risk after evaluating the options."
+      ],
+      [
+        "Why would a factory switch to a less hazardous material before releasing waste?",
+        "Replacing the source material can prevent pollution before cleanup is needed.",
+        "A replacement makes it unnecessary to measure any remaining risks.",
+        "The main purpose is to move the same pollution somewhere else.",
+        "Prevention means taking action only once environmental damage has been measured.",
+        "Pollution prevention reduces the chance that a harmful substance reaches the environment in the first place."
+      ]
+    ]
+  },
+  {
+    "title": "Sustainability and the Circular Economy",
+    "items": [
+      [
+        "Which decision best reflects sustainable development?",
+        "Meet present needs while keeping resources available for future generations.",
+        "Prioritize expanding production now and address resource loss when shortages appear.",
+        "Protect natural resources with no plan to meet basic community needs.",
+        "Keep economic output steady even if water and soil quality decline over time.",
+        "Sustainable development considers both present needs and the ability of future generations to meet theirs."
+      ],
+      [
+        "Which project best combines the environmental, social, and economic pillars of sustainability?",
+        "Affordable clean transport that cuts emissions and can cover its operating costs.",
+        "A low-cost bus system that raises pollution and excludes remote neighborhoods.",
+        "A very clean bus system that most residents cannot afford and the city cannot maintain.",
+        "An accessible transit system that depends on steadily increasing fuel use and losses.",
+        "The three pillars consider ecological effects, people’s access and well-being, and the ability to sustain the project financially."
+      ],
+      [
+        "Which example fits the social pillar most directly?",
+        "Making safe water available to low-income households.",
+        "Lowering the energy needed to pump water.",
+        "Keeping a utility's annual operating budget balanced.",
+        "Restoring the plants that protect a riverbank.",
+        "The social pillar focuses on well-being and fair access. The other examples mainly concern environmental or economic goals."
+      ],
+      [
+        "Why can the UN Sustainable Development Goals be studied together?",
+        "Progress on one goal can support others, as cleaner water can improve health.",
+        "Progress on any one goal is enough to show that the entire set has been achieved.",
+        "The goals must be reached in a single order for all countries.",
+        "Each goal is designed to track an issue independently of the others.",
+        "The goals are connected because environmental conditions, social outcomes, and economic decisions influence one another."
+      ],
+      [
+        "Which action illustrates carbon sequestration?",
+        "Restoring a mangrove area so plants and soils can store carbon.",
+        "Insulating a building so it needs less electricity.",
+        "Switching a bus route to lower-emission vehicles.",
+        "Repairing electronics so fewer replacements are made.",
+        "Sequestration captures and stores carbon. The other actions can reduce emissions through lower energy or material demand."
+      ],
+      [
+        "What does a carbon footprint capture beyond the fuel a household burns directly?",
+        "Emissions tied to the goods, services, and electricity it uses.",
+        "Only the carbon stored in the soil below the house.",
+        "Only pollution that can be seen coming from the home.",
+        "All household waste by weight, regardless of its emissions.",
+        "A footprint can include indirect greenhouse gas emissions from producing and delivering what a household uses."
+      ],
+      [
+        "Which plan fits the module's idea of a green economy?",
+        "Create cleaner jobs while using resources efficiently and keeping benefits accessible.",
+        "Increase production by using more resources for each item made.",
+        "Shift pollution to another area while keeping local costs low.",
+        "Cut emissions by ending access to essential services for low-income households.",
+        "A green economy combines low-carbon and efficient production with social inclusion."
+      ],
+      [
+        "A factory pollutes a stream. Who should bear the related control and cleanup costs under the Polluter Pays Principle?",
+        "The factory responsible for the pollution.",
+        "Residents who live downstream.",
+        "The nearest business, regardless of who polluted.",
+        "The public alone through general taxes.",
+        "The principle makes the party causing pollution responsible for its environmental costs."
+      ],
+      [
+        "Which action best illustrates Extended Producer Responsibility for plastic packaging?",
+        "A covered producer funds and reports recovery of packaging after customers discard it.",
+        "The producer counts only waste generated before packages leave the factory.",
+        "Households take full responsibility after purchase while the producer stops tracking waste.",
+        "The producer reports that its packages are lighter and leaves recovery to local collectors.",
+        "Extended Producer Responsibility extends accountability beyond the point of sale to the post-consumer stage."
+      ],
+      [
+        "Which situation best illustrates the community waste-management approach covered under RA 9003?",
+        "Households sort waste where it is generated, and the community recovers usable materials.",
+        "Households combine waste for collection, and the town expands its landfill to fit more of it.",
+        "A supplier counts discarded packaging only once it enters its factory.",
+        "A store pays for a river cleanup while keeping its mixed waste disposal practices.",
+        "Segregating waste and recovering reusable or recyclable materials are central practices in ecological solid waste management."
+      ],
+      [
+        "What is the main difference between a linear and a circular model for a blender?",
+        "A circular model plans for repair and reuse. A linear model typically ends in disposal.",
+        "A circular model avoids manufacturing, while a linear model avoids selling the product.",
+        "A circular model extracts more raw materials so every blender has spare parts.",
+        "A linear model keeps appliances in use by making replacement parts available to future owners.",
+        "A circular economy tries to keep products and materials in use. The linear model follows take, make, and discard."
+      ],
+      [
+        "A phone can be opened to replace a worn-out battery. Which stage helped keep it useful longer?",
+        "Product design",
+        "Waste disposal",
+        "Raw-material extraction",
+        "Retail distribution",
+        "Designing for repair lets people replace a failing part without throwing away the whole product."
+      ],
+      [
+        "A school needs equipment for a few events each year. Which approach best uses circular economy ideas?",
+        "Share or lease durable equipment that several groups can use and maintain.",
+        "Buy separate equipment for every group and discard it after the events.",
+        "Stockpile new equipment so none needs to be repaired.",
+        "Buy cheaper equipment each time and count recycling only after it breaks.",
+        "Sharing or leasing increases the use of each product and can reduce the number of products needed."
+      ],
+      [
+        "Why repair a working laptop with a broken hinge before recycling it?",
+        "Repair preserves the assembled product and extends its useful life.",
+        "Recycling keeps the laptop working for its current owner.",
+        "Repair turns the laptop directly into recovered raw materials.",
+        "Replacing the laptop first is required to keep materials in use.",
+        "Repair keeps the product in service. Recycling recovers materials after the product itself is no longer used."
+      ],
+      [
+        "Which example describes residual waste in a circular system?",
+        "Material left after practical recovery options are exhausted.",
+        "A secondhand product waiting at a collection point for resale.",
+        "A broken item set aside for someone to repair and use again.",
+        "A sorted material waiting to be sent to a recycling facility.",
+        "Some waste remains when no practical recovery option exists. Circular systems aim to keep that remainder small."
+      ]
+    ]
+  }
+]
+</script>
+<script>
+"use strict";
+
+const el = (id) => document.getElementById(id);
+const topics = JSON.parse(el("question-bank").textContent);
+const items = [];
+for (const [topicIndex, topic] of topics.entries()) {
+  for (const [prompt, right, wrongA, wrongB, wrongC, explanation] of topic.items) {
+    const id = items.length;
+    const distractors = [1, 2, 3];
+    const offset = Math.floor(id / 4) % distractors.length;
+    const defaultOrder = [...distractors.slice(offset), ...distractors.slice(0, offset)];
+    defaultOrder.splice((id * 3 + Math.floor(id / 4)) % 4, 0, 0);
+    items.push({
+      id, topicIndex, prompt, explanation, defaultOrder,
+      choices: [right, wrongA, wrongB, wrongC]
+    });
+  }
+}
+
+const allIds = items.map((item) => item.id);
+const answers = new Map();
+let questionOrder = [...allIds];
+let choiceOrder = new Map();
+let topicFilter = "all";
+let visibleIds = [];
+let currentId = allIds[0];
+
+function shuffled(list) {
+  const order = [...list];
+  for (let index = order.length - 1; index > 0; index--) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    [order[index], order[swap]] = [order[swap], order[index]];
+  }
+  if (order.length > 1 && order.every((value, index) => value === list[index])) {
+    [order[0], order[1]] = [order[1], order[0]];
+  }
+  return order;
+}
+
+function addElement(parent, tag, className, value) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (value !== undefined) element.textContent = value;
+  parent.append(element);
+  return element;
+}
+
+function populateTopics() {
+  const choices = [
+    { id: "all", title: "All topics", count: items.length },
+    ...topics.map((topic, index) => ({
+      id: String(index), title: topic.title, count: topic.items.length
+    }))
+  ];
+  for (const choice of choices) {
+    const option = new Option(choice.title + " (" + choice.count + ")", choice.id);
+    el("topic-select").add(option);
+    const button = addElement(el("topic-links"), "button", "topic-button");
+    button.type = "button";
+    button.dataset.topic = choice.id;
+    addElement(button, "span", "", choice.title);
+    const count = addElement(button, "span", "topic-count", choice.count);
+    count.setAttribute("aria-label", choice.count + " questions");
+    button.addEventListener("click", () => selectTopic(choice.id));
+  }
+  el("bank-size").textContent = items.length + " questions across " + topics.length + " topics";
+}
+
+function selectTopic(value) {
+  if (topicFilter === value) return;
+  topicFilter = value;
+  updateQuestionList(null);
+  const label = value === "all" ? "All topics" : topics[Number(value)].title;
+  announce(label + ". " + visibleIds.length + " questions available.");
+}
+
+function announce(message) {
+  el("status").textContent = message;
+}
+
+function updateQuestionList(keepId) {
+  visibleIds = questionOrder.filter((id) => {
+    return topicFilter === "all" || String(items[id].topicIndex) === topicFilter;
+  });
+  currentId = visibleIds.includes(keepId) ? keepId : visibleIds[0];
+  el("topic-select").value = topicFilter;
+  for (const button of el("topic-links").children) {
+    if (button.dataset.topic === topicFilter) button.setAttribute("aria-current", "true");
+    else button.removeAttribute("aria-current");
+  }
+  el("question-select").replaceChildren(...visibleIds.map((id, index) => {
+    return new Option("Question " + (index + 1), String(id));
+  }));
+  renderQuestion();
+}
+
+function updateScore() {
+  let correct = 0;
+  let answered = 0;
+  for (const id of visibleIds) {
+    if (!answers.has(id)) continue;
+    answered++;
+    if (answers.get(id) === 0) correct++;
+  }
+  el("score").textContent = "Score: " + correct + " / " + visibleIds.length;
+  el("answered").textContent = answered === visibleIds.length
+    ? "Complete · " + answered + " answered"
+    : answered + " of " + visibleIds.length + " answered";
+  el("progress").max = visibleIds.length;
+  el("progress").value = answered;
+  return { answered, correct };
+}
+
+function renderQuestion() {
+  const item = items[currentId];
+  const index = visibleIds.indexOf(currentId);
+  const chosen = answers.get(currentId);
+  const answered = chosen !== undefined;
+  const order = choiceOrder.get(currentId) || item.defaultOrder;
+  el("question-topic").textContent = topics[item.topicIndex].title;
+  el("position").textContent = "Question " + (index + 1) + " of " + visibleIds.length;
+  el("question").textContent = item.prompt;
+  el("question-select").value = String(currentId);
+  el("previous").disabled = index === 0;
+  el("next").disabled = index === visibleIds.length - 1;
+  el("choices").replaceChildren();
+  order.forEach((answerId, position) => {
+    const button = addElement(el("choices"), "button", "choice");
+    button.type = "button";
+    button.dataset.answer = String(answerId);
+    button.setAttribute("aria-pressed", String(answerId === chosen));
+    if (answered) button.setAttribute("aria-disabled", "true");
+    addElement(button, "span", "letter", "ABCD"[position]);
+    addElement(button, "span", "", item.choices[answerId]);
+    if (answered && answerId === 0) {
+      button.classList.add("correct");
+      addElement(button, "span", "mark", "Correct answer");
+    } else if (answered && answerId === chosen) {
+      button.classList.add("incorrect");
+      addElement(button, "span", "mark", "Your answer");
+    }
+    button.addEventListener("click", () => choose(answerId));
+  });
+  el("feedback").replaceChildren();
+  if (answered) {
+    const feedback = addElement(el("feedback"), "div", chosen === 0 ? "feedback" : "feedback incorrect");
+    addElement(feedback, "strong", "", chosen === 0 ? "Correct" : "Incorrect");
+    addElement(feedback, "p", "", item.explanation);
+  }
+  return updateScore();
+}
+
+function choose(answerId) {
+  if (answers.has(currentId)) return;
+  answers.set(currentId, answerId);
+  const { answered, correct } = renderQuestion();
+  el("choices").querySelector('[data-answer="' + answerId + '"]').focus({ preventScroll: true });
+  const summary = "Score " + correct + " out of " + visibleIds.length + ".";
+  announce(answered === visibleIds.length ? "Quiz complete. " + summary : summary);
+}
+
+function goTo(id) {
+  if (!visibleIds.includes(id) || id === currentId) return;
+  currentId = id;
+  renderQuestion();
+  el("question").focus();
+}
+
+populateTopics();
+updateQuestionList(null);
+el("topic-select").addEventListener("change", (event) => selectTopic(event.target.value));
+el("question-select").addEventListener("change", (event) => goTo(Number(event.target.value)));
+el("previous").addEventListener("click", () => goTo(visibleIds[visibleIds.indexOf(currentId) - 1]));
+el("next").addEventListener("click", () => goTo(visibleIds[visibleIds.indexOf(currentId) + 1]));
+el("shuffle-questions").addEventListener("change", (event) => {
+  questionOrder = event.target.checked ? shuffled(allIds) : [...allIds];
+  updateQuestionList(currentId);
+  announce(event.target.checked ? "Question order shuffled." : "Original question order restored.");
+});
+el("shuffle-choices").addEventListener("change", (event) => {
+  choiceOrder = event.target.checked
+    ? new Map(items.map((item) => [item.id, shuffled(item.defaultOrder)]))
+    : new Map();
+  renderQuestion();
+  announce(event.target.checked ? "Answer choices shuffled." : "Original answer order restored.");
+});
+el("reset").addEventListener("click", () => {
+  answers.clear();
+  updateQuestionList(null);
+  el("question").focus();
+  announce("Quiz reset. All answers cleared.");
+});
+</script>
+</body>
+</html>

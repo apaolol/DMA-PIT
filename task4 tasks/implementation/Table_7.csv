@@ -11,13 +11,39 @@ neighbor radii,"('full', 1.0, 50)","('full', 1.25, 50)",10583,0.5548,0.9912
 neighbor radii,"('full', 1.25, 50)","('full', 1.5, 50)",10583,0.5677,0.9941
 neighbor radii,"('full', 1.5, 50)","('full', 2.0, 50)",10583,0.4355,0.9872
 neighbor radii,"('full', 2.0, 50)","('full', 3.0, 50)",10583,0.2461,0.9852
+neighbor radii,"('full', 0.5, 75)","('full', 0.75, 75)",10583,0.9438,0.9796
+neighbor radii,"('full', 0.75, 75)","('full', 1.0, 75)",10583,0.6845,0.9653
+neighbor radii,"('full', 1.0, 75)","('full', 1.25, 75)",10583,0.5419,0.975
+neighbor radii,"('full', 1.25, 75)","('full', 1.5, 75)",10583,0.5809,0.9886
+neighbor radii,"('full', 1.5, 75)","('full', 2.0, 75)",10583,0.4246,0.9812
+neighbor radii,"('full', 2.0, 75)","('full', 3.0, 75)",10583,0.2461,0.9789
+neighbor radii,"('full', 0.5, 100)","('full', 0.75, 100)",10583,0.9391,0.9705
+neighbor radii,"('full', 0.75, 100)","('full', 1.0, 100)",10583,0.6777,0.9486
+neighbor radii,"('full', 1.0, 100)","('full', 1.25, 100)",10583,0.5399,0.975
+neighbor radii,"('full', 1.25, 100)","('full', 1.5, 100)",10583,0.5783,0.9555
+neighbor radii,"('full', 1.5, 100)","('full', 2.0, 100)",10583,0.4246,0.9812
+neighbor radii,"('full', 2.0, 100)","('full', 3.0, 100)",10583,0.2461,0.9789
 density,"('full', 0.5, 10)","('full', 0.5, 50)",10583,0.9917,0.9364
+density,"('full', 0.5, 50)","('full', 0.5, 75)",10583,0.9841,0.9385
+density,"('full', 0.5, 75)","('full', 0.5, 100)",10583,0.9769,0.9411
 density,"('full', 0.75, 10)","('full', 0.75, 50)",10583,0.9936,0.9508
+density,"('full', 0.75, 50)","('full', 0.75, 75)",10583,0.9863,0.9441
+density,"('full', 0.75, 75)","('full', 0.75, 100)",10583,0.9818,0.9502
 density,"('full', 1.0, 10)","('full', 1.0, 50)",10583,0.9968,0.9632
+density,"('full', 1.0, 50)","('full', 1.0, 75)",10583,0.9751,0.9659
+density,"('full', 1.0, 75)","('full', 1.0, 100)",10583,0.9918,0.9669
 density,"('full', 1.25, 10)","('full', 1.25, 50)",10583,0.9985,0.9712
+density,"('full', 1.25, 50)","('full', 1.25, 75)",10583,0.9983,0.9821
+density,"('full', 1.25, 75)","('full', 1.25, 100)",10583,0.9955,0.9669
 density,"('full', 1.5, 10)","('full', 1.5, 50)",10583,0.9993,0.9751
+density,"('full', 1.5, 50)","('full', 1.5, 75)",10583,0.9749,0.9877
+density,"('full', 1.5, 75)","('full', 1.5, 100)",10583,1.0,1.0
 density,"('full', 2.0, 10)","('full', 2.0, 50)",10583,0.9994,0.9861
+density,"('full', 2.0, 50)","('full', 2.0, 75)",10583,0.9998,0.9938
+density,"('full', 2.0, 75)","('full', 2.0, 100)",10583,1.0,1.0
 density,"('full', 3.0, 10)","('full', 3.0, 50)",10583,1.0,1.0
+density,"('full', 3.0, 50)","('full', 3.0, 75)",10583,1.0,1.0
+density,"('full', 3.0, 75)","('full', 3.0, 100)",10583,1.0,1.0
 neighbor radii,"('precision1', 0.5, 10)","('precision1', 0.75, 10)",7576,0.9766,0.9984
 neighbor radii,"('precision1', 0.75, 10)","('precision1', 1.0, 10)",7576,0.6879,0.9997
 neighbor radii,"('precision1', 1.0, 10)","('precision1', 1.25, 10)",7576,0.601,0.9978
@@ -30,24 +56,64 @@ neighbor radii,"('precision1', 1.0, 50)","('precision1', 1.25, 50)",7576,0.5997,
 neighbor radii,"('precision1', 1.25, 50)","('precision1', 1.5, 50)",7576,0.5358,0.9877
 neighbor radii,"('precision1', 1.5, 50)","('precision1', 2.0, 50)",7576,0.4304,0.9872
 neighbor radii,"('precision1', 2.0, 50)","('precision1', 3.0, 50)",7576,0.2724,0.9879
+neighbor radii,"('precision1', 0.5, 75)","('precision1', 0.75, 75)",7576,0.9727,0.9782
+neighbor radii,"('precision1', 0.75, 75)","('precision1', 1.0, 75)",7576,0.6944,0.9708
+neighbor radii,"('precision1', 1.0, 75)","('precision1', 1.25, 75)",7576,0.5848,0.9665
+neighbor radii,"('precision1', 1.25, 75)","('precision1', 1.5, 75)",7576,0.5482,0.9712
+neighbor radii,"('precision1', 1.5, 75)","('precision1', 2.0, 75)",7576,0.419,0.9797
+neighbor radii,"('precision1', 2.0, 75)","('precision1', 3.0, 75)",7576,0.5408,0.9879
+neighbor radii,"('precision1', 0.5, 100)","('precision1', 0.75, 100)",7576,0.9774,0.9905
+neighbor radii,"('precision1', 0.75, 100)","('precision1', 1.0, 100)",7576,0.6731,0.9308
+neighbor radii,"('precision1', 1.0, 100)","('precision1', 1.25, 100)",7576,0.583,0.9498
+neighbor radii,"('precision1', 1.25, 100)","('precision1', 1.5, 100)",7576,0.5407,0.9667
+neighbor radii,"('precision1', 1.5, 100)","('precision1', 2.0, 100)",7576,0.419,0.9752
+neighbor radii,"('precision1', 2.0, 100)","('precision1', 3.0, 100)",7576,0.5381,0.9443
 density,"('precision1', 0.5, 10)","('precision1', 0.5, 50)",7576,0.9846,0.9031
+density,"('precision1', 0.5, 50)","('precision1', 0.5, 75)",7576,0.9887,0.9622
+density,"('precision1', 0.5, 75)","('precision1', 0.5, 100)",7576,0.9528,0.9031
 density,"('precision1', 0.75, 10)","('precision1', 0.75, 50)",7576,0.9876,0.9223
+density,"('precision1', 0.75, 50)","('precision1', 0.75, 75)",7576,0.9896,0.9633
+density,"('precision1', 0.75, 75)","('precision1', 0.75, 100)",7576,0.9483,0.8908
 density,"('precision1', 1.0, 10)","('precision1', 1.0, 50)",7576,0.9957,0.9556
+density,"('precision1', 1.0, 50)","('precision1', 1.0, 75)",7576,0.9722,0.9588
+density,"('precision1', 1.0, 75)","('precision1', 1.0, 100)",7576,0.9782,0.9308
 density,"('precision1', 1.25, 10)","('precision1', 1.25, 50)",7576,0.998,0.9698
+density,"('precision1', 1.25, 50)","('precision1', 1.25, 75)",7576,0.9969,0.976
+density,"('precision1', 1.25, 75)","('precision1', 1.25, 100)",7576,0.9812,0.9475
 density,"('precision1', 1.5, 10)","('precision1', 1.5, 50)",7576,0.9993,0.9797
+density,"('precision1', 1.5, 50)","('precision1', 1.5, 75)",7576,0.9734,0.9925
+density,"('precision1', 1.5, 75)","('precision1', 1.5, 100)",7576,0.9949,0.952
 density,"('precision1', 2.0, 10)","('precision1', 2.0, 50)",7576,0.9999,0.9909
+density,"('precision1', 2.0, 50)","('precision1', 2.0, 75)",7576,1.0,1.0
+density,"('precision1', 2.0, 75)","('precision1', 2.0, 100)",7576,0.9949,0.9564
 density,"('precision1', 3.0, 10)","('precision1', 3.0, 50)",7576,1.0,1.0
+density,"('precision1', 3.0, 50)","('precision1', 3.0, 75)",7576,0.5036,1.0
+density,"('precision1', 3.0, 75)","('precision1', 3.0, 100)",7576,1.0,1.0
 precision restriction,"('full', 0.5, 10)","('precision1', 0.5, 10)",7576,0.9998,0.9935
 precision restriction,"('full', 0.5, 50)","('precision1', 0.5, 50)",7576,0.9929,0.9579
+precision restriction,"('full', 0.5, 75)","('precision1', 0.5, 75)",7576,0.9903,0.9615
+precision restriction,"('full', 0.5, 100)","('precision1', 0.5, 100)",7576,0.9629,0.9176
 precision restriction,"('full', 0.75, 10)","('precision1', 0.75, 10)",7576,0.9999,0.9945
 precision restriction,"('full', 0.75, 50)","('precision1', 0.75, 50)",7576,0.994,0.9636
+precision restriction,"('full', 0.75, 75)","('precision1', 0.75, 75)",7576,0.9923,0.9669
+precision restriction,"('full', 0.75, 100)","('precision1', 0.75, 100)",7576,0.9536,0.8965
 precision restriction,"('full', 1.0, 10)","('precision1', 1.0, 10)",7576,0.9999,0.9945
 precision restriction,"('full', 1.0, 50)","('precision1', 1.0, 50)",7576,0.9988,0.984
+precision restriction,"('full', 1.0, 75)","('precision1', 1.0, 75)",7576,0.9925,0.9617
+precision restriction,"('full', 1.0, 100)","('precision1', 1.0, 100)",7576,0.9748,0.9126
 precision restriction,"('full', 1.25, 10)","('precision1', 1.25, 10)",7576,1.0,0.996
 precision restriction,"('full', 1.25, 50)","('precision1', 1.25, 50)",7576,0.9995,0.9901
+precision restriction,"('full', 1.25, 75)","('precision1', 1.25, 75)",7576,0.998,0.9809
+precision restriction,"('full', 1.25, 100)","('precision1', 1.25, 100)",7576,0.9815,0.9484
 precision restriction,"('full', 1.5, 10)","('precision1', 1.5, 10)",7576,1.0,0.997
 precision restriction,"('full', 1.5, 50)","('precision1', 1.5, 50)",7576,1.0,0.9995
+precision restriction,"('full', 1.5, 75)","('precision1', 1.5, 75)",7576,1.0,1.0
+precision restriction,"('full', 1.5, 100)","('precision1', 1.5, 100)",7576,0.9949,0.952
 precision restriction,"('full', 2.0, 10)","('precision1', 2.0, 10)",7576,0.9999,0.9971
 precision restriction,"('full', 2.0, 50)","('precision1', 2.0, 50)",7576,1.0,0.9995
+precision restriction,"('full', 2.0, 75)","('precision1', 2.0, 75)",7576,1.0,1.0
+precision restriction,"('full', 2.0, 100)","('precision1', 2.0, 100)",7576,0.9949,0.9564
 precision restriction,"('full', 3.0, 10)","('precision1', 3.0, 10)",7576,1.0,1.0
 precision restriction,"('full', 3.0, 50)","('precision1', 3.0, 50)",7576,1.0,1.0
+precision restriction,"('full', 3.0, 75)","('precision1', 3.0, 75)",7576,0.5036,1.0
+precision restriction,"('full', 3.0, 100)","('precision1', 3.0, 100)",7576,0.5036,1.0
